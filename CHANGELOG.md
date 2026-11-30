@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.1.22] - 2026-11-30
+
+### 修复
+
+- **非中英界面双轨**：隐藏官方 `TurnNavigator` 改为隐藏对话区内全部 `nav`（及直接包住它的 slot）；插件自绘轨是 `div`，不依赖中/英 `aria-label`。DSH 0.2.2 起该标签随语言翻译（如日语「ターン移動」），原先只匹配中英文会导致 Codex/DeepSeek 与官方轨叠在一起。
+- **DeepSeek 悬停预览**：指针离开整条轨时也会收起完整标题气泡，避免从 tick 间隙移出时残留。
+- **浅色对比度**：预览卡/右侧面板底色与字色优先跟 DSH 主题别名（`--dsw-alias-bg-layer-1` / `label-primary` / `label-secondary`），浅色与深色都有明确回退色。
+
+### 兼容
+
+- 更新 `dsh.compatibility.dshReleases`：声明 `0.2.2-rc.3` / `rc.4` / `rc.5` 与 `0.2.3-alpha.1` / `alpha.2` / `alpha.3` 为 `compatible`，对齐商店 latest-three 对表。
+
 ## [0.1.21] - 2026-10-14
 
 ### 修复
@@ -183,7 +195,8 @@
 - 跟随当前会话快照实时刷新；切换会话即切换锚点列表。
 - 仅 Web GUI（`platform: "web"`），host 半边无操作占位，行为全部在浏览器半边。
 
-[Unreleased]: https://github.com/biggerboy/dsh-conversation-anchors/compare/v0.1.21...HEAD
+[Unreleased]: https://github.com/biggerboy/dsh-conversation-anchors/compare/v0.1.22...HEAD
+[0.1.22]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.22
 [0.1.21]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.21
 [0.1.20]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.20
 [0.1.19]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.19
