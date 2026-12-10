@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### 修复
+
+- **流式输出时主线程打满**：window 级 capture `scroll` 与 `resize` 不再逐事件跑完整 measure→write，改为独立布局调度 `scheduleRailLayout()`（rAF 合并 + 两次执行至少间隔 100ms，间隔内的请求用 trailing `setTimeout` 补跑，滚动停止后轨位置仍正确）；`lockRailSlot()` 在 `list.style.height` / `outline.style.height` 值未变时跳过赋值。
+
 ## [0.1.22] - 2026-11-30
 
 ### 修复
