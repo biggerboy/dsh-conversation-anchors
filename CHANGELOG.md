@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.1.23] - 2026-12-11
+
 ### 修复
 
 - **滚动时的强制布局**：窗口捕获阶段的 `scroll` 不再对消息列表、代码块和轨自身的滚动同步执行 `layoutOutline()`。这些滚动不会移动 `position: fixed` 轨所依据的滚动区边框和吸底输入框；流式自动滚底因此不再每次滚动都强制布局。文档或祖先滚动仍会在下一帧补一次布局，窗口 `resize`、`ResizeObserver` 和 MutationObserver 路径保留。会话正在生成且视口贴底时，滚动高亮不再为了确认「仍在底部」去读 `scrollHeight`。锚点文案随 token 变化、轨结构不变时，也不再为摆放重新测量。
@@ -199,7 +201,8 @@
 - 跟随当前会话快照实时刷新；切换会话即切换锚点列表。
 - 仅 Web GUI（`platform: "web"`），host 半边无操作占位，行为全部在浏览器半边。
 
-[Unreleased]: https://github.com/biggerboy/dsh-conversation-anchors/compare/v0.1.22...HEAD
+[Unreleased]: https://github.com/biggerboy/dsh-conversation-anchors/compare/v0.1.23...HEAD
+[0.1.23]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.23
 [0.1.22]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.22
 [0.1.21]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.21
 [0.1.20]: https://github.com/biggerboy/dsh-conversation-anchors/releases/tag/v0.1.20
